@@ -36,4 +36,64 @@ private:
     int nextTrainerId = 1;
 };
 
+
+struct Species {
+    const char* name;
+    const char* type;
+    int hp;
+    int attack;
+};
+
+
+class Habitat {
+public:
+    virtual ~Habitat() = default;
+    virtual const Species* encounter() const = 0;
+    virtual const char* name() const = 0;
+
+    friend ostream& operator<<(ostream& out, const Habitat& habitat) {
+        return out << habitat.name() << " (" << habitat.chance << "% encounter chance)";
+    }
+
+    friend istream& operator>>(istream& in, Habitat& habitat) {
+        int chance;
+        if (in >> chance) {
+            if (chance < 0 || chance > 100) in.setstate(ios::failbit);
+            else habitat.chance = chance;
+        }
+        return in;
+    }
+
+protected:
+    int chance = 0;
+};
+
+class Forest : public Habitat {
+public:
+    Forest() { chance = 70; }
+    const char* name() const override { return "Forest"; }
+
+    const Species* encounter() const override {
+        static const Species list[] = {
+            {"Caterpie", "bug", 30, 5},
+            {"Pidgey", "bird", 36, 7},
+            {"Oddish", "grass", 40, 8}
+        };
+        return roll(chance, list, 3);
+    }
+};
+
+class Lake : public Habitat {
+public:
+    Lake() { chance = 45; }
+    const char* name() const override { return "Lake"; }
+
+    const Species* encounter() const override {
+        static const Species list[] = {
+            {"Poliwag", "water", 44, 9},
+            {"Psyduck", "water", 48, 10}
+        };
+        return roll(chance, list, 2);
+    }
+};
 #endif

@@ -9,70 +9,13 @@
 
 using namespace std;
 
-namespace {
-struct Species {
-    const char* name;
-    const char* type;
-    int hp;
-    int attack;
-};
+
 
 const Species* roll(int chance, const Species list[], int count) {
     if (rand() % 100 >= chance) return nullptr;
     return &list[rand() % count];
 }
 
-class Habitat {
-public:
-    virtual ~Habitat() = default;
-    virtual const Species* encounter() const = 0;
-    virtual const char* name() const = 0;
-
-    friend ostream& operator<<(ostream& out, const Habitat& habitat) {
-        return out << habitat.name() << " (" << habitat.chance << "% encounter chance)";
-    }
-
-    friend istream& operator>>(istream& in, Habitat& habitat) {
-        int chance;
-        if (in >> chance) {
-            if (chance < 0 || chance > 100) in.setstate(ios::failbit);
-            else habitat.chance = chance;
-        }
-        return in;
-    }
-
-protected:
-    int chance = 0;
-};
-
-class Forest : public Habitat {
-public:
-    Forest() { chance = 70; }
-    const char* name() const override { return "Forest"; }
-
-    const Species* encounter() const override {
-        static const Species list[] = {
-            {"Caterpie", "bug", 30, 5},
-            {"Pidgey", "bird", 36, 7},
-            {"Oddish", "grass", 40, 8}
-        };
-        return roll(chance, list, 3);
-    }
-};
-
-class Lake : public Habitat {
-public:
-    Lake() { chance = 45; }
-    const char* name() const override { return "Lake"; }
-
-    const Species* encounter() const override {
-        static const Species list[] = {
-            {"Poliwag", "water", 44, 9},
-            {"Psyduck", "water", 48, 10}
-        };
-        return roll(chance, list, 2);
-    }
-};
 
 // Both factories transfer ownership only if insertion succeeds.
 template <typename T>
@@ -85,7 +28,7 @@ T* keep(vector<T*>& objects, T* object) {
     }
     return object;
 }
-}
+
 
 Environment::Environment(unsigned seed) {
     srand(seed);
