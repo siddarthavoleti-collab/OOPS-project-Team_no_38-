@@ -1,7 +1,6 @@
 #include "trainer.h"
 #include "errors.h"
 
-<<<<<<< HEAD
 #include <algorithm> // Provides std::max, std::min, and std::find for searching vectors.
 #include <iostream>
 #include <limits>    // Provides std::numeric_limits<int>::max() to prevent integer overflow.
@@ -10,24 +9,12 @@
 using namespace std;
 
 trainer::trainer(string name, int id, int coins, int level) {
-=======
-#include <algorithm>
-#include <iostream>
-#include <limits>
-#include <utility>
-
-using namespace std;
-
-trainer::trainer(string name, int id, int coins, int level)
-{
->>>>>>> 02db15b4f8460bf6cac5a475e8082a428f4b2e5b
     if (coins < 0) errors::badCoins();
     this->name = name;
     trainerId = max(0, id);
     this->coins = coins;
     this->level = max(1, level);
     balls = 2;
-<<<<<<< HEAD
     // Player starts with 2 Super Potions (50% heal) in their bag.
     bag.push_back(new SuperPotion()); // push_back appends a new element to the end of the vector.
     bag.push_back(new SuperPotion());
@@ -67,9 +54,6 @@ int trainer::countPotions(int healPercent) const {
         if (p->healPercent() == healPercent) ++count;
     }
     return count;
-=======
-    potions = 1;
->>>>>>> 02db15b4f8460bf6cac5a475e8082a428f4b2e5b
 }
 
 vector<pokemon*>::size_type trainer::findPokemon(const string& name) const {
@@ -81,11 +65,7 @@ vector<pokemon*>::size_type trainer::findPokemon(const string& name) const {
 
 bool trainer::catchPokemon(pokemon& p) {
     if (p.isOwned()) return false;
-<<<<<<< HEAD
     team.push_back(&p); // Adds pointer to caught Pokemon at the end of the team vector.
-=======
-    team.push_back(&p);
->>>>>>> 02db15b4f8460bf6cac5a475e8082a428f4b2e5b
     p.ownerId = trainerId;
     return true;
 }
@@ -94,11 +74,7 @@ bool trainer::releasePokemon(const string& name) {
     const auto index = findPokemon(name);
     if (index == team.size()) return false;
     team[index]->ownerId = -1;
-<<<<<<< HEAD
     team.erase(team.begin() + index); // Removes the element at the given iterator position from the vector.
-=======
-    team.erase(team.begin() + index);
->>>>>>> 02db15b4f8460bf6cac5a475e8082a428f4b2e5b
     if (index < active) --active;
     if (active >= team.size()) active = 0;
     return true;
@@ -121,11 +97,7 @@ bool trainer::trade(trainer& other, const string& mine, const string& theirs) {
         return false;
     }
 
-<<<<<<< HEAD
     swap(team[myIndex], other.team[theirIndex]); // Exchanges the two pointers between trainers.
-=======
-    swap(team[myIndex], other.team[theirIndex]);
->>>>>>> 02db15b4f8460bf6cac5a475e8082a428f4b2e5b
     team[myIndex]->ownerId = trainerId;
     other.team[theirIndex]->ownerId = other.trainerId;
     return true;
@@ -139,11 +111,7 @@ bool trainer::selectPartner(vector<pokemon*>::size_type position) {
 }
 
 const pokemon* trainer::partner() const {
-<<<<<<< HEAD
     return team.empty() ? nullptr : team[active]; // empty() returns true if the vector has 0 elements.
-=======
-    return team.empty() ? nullptr : team[active];
->>>>>>> 02db15b4f8460bf6cac5a475e8082a428f4b2e5b
 }
 
 pokemon* trainer::activePokemon() {
@@ -172,16 +140,11 @@ void trainer::showPartner(ostream& out) const {
     }
 }
 
-<<<<<<< HEAD
 bool trainer::usePotion(int tier) {
-=======
-bool trainer::usePotion() {
->>>>>>> 02db15b4f8460bf6cac5a475e8082a428f4b2e5b
     auto* current = activePokemon();
     if (!current || current->getHp() == 0 || current->getHp() == current->getMaxHp()) {
         return false;
     }
-<<<<<<< HEAD
 
     int targetPercent = (tier == 1) ? 20 : (tier == 2) ? 50 : (tier == 3) ? 100 : 0;
     if (targetPercent == 0) return false;
@@ -195,12 +158,6 @@ bool trainer::usePotion() {
         }
     }
     return false;
-=======
-    if (potions == 0) return false;
-    --potions;
-    current->heal(20);
-    return true;
->>>>>>> 02db15b4f8460bf6cac5a475e8082a428f4b2e5b
 }
 
 bool trainer::useBall() {
@@ -210,7 +167,6 @@ bool trainer::useBall() {
 }
 
 void trainer::showItems() const {
-<<<<<<< HEAD
     cout << "Bag: " << balls << (balls == 1 ? " Capture Ball | " : " Capture Balls | ")
          << "Potions: " << countPotions(20) << " Normal (20%), "
          << countPotions(50) << " Super (50%), "
@@ -235,23 +191,6 @@ bool trainer::buyCaptureBall() {
     if (balls == numeric_limits<int>::max() || !spendCoins(captureBallPrice)) return false;
     ++balls;
     return true;
-=======
-    cout << "Bag: " << balls << (balls == 1 ? " Capture Ball, " : " Capture Balls, ") << potions << (potions == 1 ? " Potion\n" : " Potions\n");
-}
-
-bool trainer::buyItem(int& count, int price) {
-    if (count == numeric_limits<int>::max() || !spendCoins(price)) return false;
-    ++count;
-    return true;
-}
-
-bool trainer::buyPotion() {
-    return buyItem(potions, potionPrice);
-}
-
-bool trainer::buyCaptureBall() {
-    return buyItem(balls, captureBallPrice);
->>>>>>> 02db15b4f8460bf6cac5a475e8082a428f4b2e5b
 }
 
 bool trainer::canEnterLake() const {
@@ -270,18 +209,11 @@ bool trainer::spendCoins(int amount) {
 }
 
 void trainer::winGym(string badge) {
-<<<<<<< HEAD
     if (!hasBadge(badge)) badges.push_back(move(badge)); // move() transfers the string without copying.
 }
 
 bool trainer::hasBadge(const string& badge) const {
     // std::find searches from badges.begin() to badges.end() for a matching badge string.
-=======
-    if (!hasBadge(badge)) badges.push_back(move(badge));
-}
-
-bool trainer::hasBadge(const string& badge) const {
->>>>>>> 02db15b4f8460bf6cac5a475e8082a428f4b2e5b
     return find(badges.begin(), badges.end(), badge) != badges.end();
 }
 
@@ -326,8 +258,4 @@ istream& operator>>(istream& in, trainer& t) {
         t.coins = coins;
     }
     return in;
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 02db15b4f8460bf6cac5a475e8082a428f4b2e5b

@@ -1,13 +1,8 @@
 #include "pokemon.h"
 #include "errors.h"
 
-<<<<<<< HEAD
 #include <algorithm> // Provides std::max() to enforce minimum values like level >= 1.
 #include <limits>    // Provides std::numeric_limits<int>::max() to check for integer overflow.
-=======
-#include <algorithm>
-#include <limits>
->>>>>>> 02db15b4f8460bf6cac5a475e8082a428f4b2e5b
 
 using namespace std;
 
@@ -17,19 +12,11 @@ pokemon::pokemon(string name, string type, int level, int ownerId,
     if (hp <= 0) errors::badHp();
     this->name = name;
     this->type = type;
-<<<<<<< HEAD
     this->level = max(1, level); // Ensures level is at least 1.
     this->ownerId = ownerId;
     maxHp = hp;
     this->hp = hp;
     this->attack = max(1, attack); // Ensures attack is at least 1.
-=======
-    this->level = max(1, level);
-    this->ownerId = ownerId;
-    maxHp = hp;
-    this->hp = hp;
-    this->attack = max(1, attack);
->>>>>>> 02db15b4f8460bf6cac5a475e8082a428f4b2e5b
     setMoves();
 }
 
@@ -63,11 +50,7 @@ void pokemon::setMoves() {
 }
 
 const string& pokemon::getMove(int number) const {
-<<<<<<< HEAD
     static const string empty; // Persists in memory so returning a const reference is safe.
-=======
-    static const string empty;
->>>>>>> 02db15b4f8460bf6cac5a475e8082a428f4b2e5b
     if (number < 1 || number > moveCount) return empty;
     return moves[number - 1];
 }
@@ -78,10 +61,7 @@ int pokemon::damage(const string& move, const string& target) const {
     for (int i = 0; i < moveCount; ++i) {
         if (move == moves[i]) {
             cout << name << " used " << move << " on " << target << ".\n";
-<<<<<<< HEAD
             // Guard against signed integer overflow before adding the move bonus.
-=======
->>>>>>> 02db15b4f8460bf6cac5a475e8082a428f4b2e5b
             if (bonus[i] > 0 && attack > numeric_limits<int>::max() - bonus[i]) {
                 return numeric_limits<int>::max();
             }
@@ -122,11 +102,7 @@ istream& operator>>(istream& in, pokemon& p) {
     if (in >> name >> type >> level >> hp >> attack) {
         if (hp <= 0) errors::badHp();
         if (level < 1 || attack < 1) {
-<<<<<<< HEAD
             in.setstate(ios::failbit); // Marks input stream as failed if level or attack is invalid.
-=======
-            in.setstate(ios::failbit);
->>>>>>> 02db15b4f8460bf6cac5a475e8082a428f4b2e5b
         } else {
             p.name = name;
             p.type = type;
@@ -138,8 +114,4 @@ istream& operator>>(istream& in, pokemon& p) {
         }
     }
     return in;
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 02db15b4f8460bf6cac5a475e8082a428f4b2e5b
